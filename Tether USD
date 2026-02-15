@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tether USD • Academic Blockchain Project</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0b0d 0%, #1a1b1f 100%);
+            color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Animated background */
+        .gradient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.5;
+        }
+        
+        .gradient-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(38, 161, 123, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(38, 161, 123, 0.1) 0%, transparent 50%);
+            animation: pulse 10s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+        
+        /* Floating hexagons */
+        .hexagon-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolygon points='30,5 50,15 50,35 30,45 10,35 10,15' fill='%2326A17B'/%3E%3C/svg%3E");
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 60px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: #26A17B;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 800;
+            transform: rotate(45deg);
+        }
+        
+        .logo-icon span {
+            transform: rotate(-45deg);
+        }
+        
+        .logo-text h1 {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 0%, #26A17B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .logo-text p {
+            font-size: 12px;
+            color: #888;
+            letter-spacing: 1px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            opacity: 0.7;
+            transition: 0.3s;
+        }
+        
+        .nav-links a:hover {
+            opacity: 1;
+            color: #26A17B;
+        }
+        
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 100px;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: rgba(38, 161, 123, 0.1);
+            border: 1px solid rgba(38, 161, 123, 0.3);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 12px;
+            color: #26A17B;
+            margin-bottom: 20px;
+        }
+        
+        .hero h2 {
+            font-size: 52px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 0%, #26A17B 80%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-item {
+            text-align: left;
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #26A17B;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #888;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .btn-primary {
+            background: #26A17B;
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary:hover {
+            background: #1e7a5c;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(38, 161, 123, 0.3);
+        }
+        
+        .btn-secondary {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: #26A17B;
+        }
+        
+        .hero-image {
+            position: relative;
+        }
+        
+        .token-card {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 30px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .token-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(38, 161, 123, 0.1) 50%, transparent 70%);
+            animation: shine 6s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        .token-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .token-logo {
+            width: 60px;
+            height: 60px;
+            background: #26A17B;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 800;
+        }
+        
+        .token-info h3 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .token-info p {
+            color: #26A17B;
+            font-size: 14px;
+        }
+        
+        .token-detail {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .token-detail:last-child {
+            border-bottom: none;
+        }
+        
+        .detail-label {
+            color: #888;
+        }
+        
+        .detail-value {
+            font-weight: 600;
+            color: #26A17B;
+        }
+        
+        /* Features Section */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 100px;
+        }
+        
+        .feature-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 30px;
+            transition: 0.3s;
+        }
+        
+        .feature-card:hover {
+            border-color: #26A17B;
+            transform: translateY(-5px);
+            background: rgba(38, 161, 123, 0.05);
+        }
+        
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(38, 161, 123, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #26A17B;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h4 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .feature-card p {
+            color: #888;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        /* Token Actions */
+        .actions {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 30px;
+            padding: 60px;
+            text-align: center;
+            margin-bottom: 100px;
+        }
+        
+        .actions h3 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        
+        .actions p {
+            color: #888;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .action-btn {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 20px 40px;
+            border-radius: 50px;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 250px;
+            justify-content: center;
+        }
+        
+        .action-btn:hover {
+            border-color: #26A17B;
+            background: #26A17B;
+            transform: translateY(-3px);
+        }
+        
+        #status {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+        
+        .status-success {
+            background: rgba(38, 161, 123, 0.1);
+            border: 1px solid #26A17B;
+            color: #26A17B;
+        }
+        
+        .status-error {
+            background: rgba(255, 0, 0, 0.1);
+            border: 1px solid #ff4444;
+            color: #ff4444;
+        }
+        
+        /* Contract Info */
+        .contract-info {
+            background: rgba(255,255,255,0.02);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .contract-address {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(0,0,0,0.3);
+            padding: 15px 25px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+            margin-top: 20px;
+        }
+        
+        .contract-address code {
+            font-size: 16px;
+            color: #26A17B;
+            word-break: break-all;
+            flex: 1;
+        }
+        
+        .copy-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .copy-btn:hover {
+            background: #26A17B;
+            border-color: #26A17B;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .footer-email {
+            color: #26A17B;
+            text-decoration: none;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h2 {
+                font-size: 36px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .action-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="gradient-bg"></div>
+    <div class="hexagon-bg"></div>
+    
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <span>₮</span>
+                </div>
+                <div class="logo-text">
+                    <h1>Tether USD</h1>
+                    <p>Academic Blockchain Project</p>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#features">Features</a>
+                <a href="#contract">Contract</a>
+                <a href="#actions">Actions</a>
+            </div>
+        </nav>
+        
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-badge">
+                    <i class="fas fa-check-circle"></i> Verified on Etherscan
+                </span>
+                <h2>Tether USD<br>Academic Edition</h2>
+                <p>Advanced ERC20 implementation with blacklist, pause, and fee mechanisms. A comprehensive blockchain project demonstrating smart contract security and DeFi integration.</p>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">100M</div>
+                        <div class="stat-label">Total Supply</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">6</div>
+                        <div class="stat-label">Decimals</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">✓</div>
+                        <div class="stat-label">Verified</div>
+                    </div>
+                </div>
+                
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="addToMetaMask()">
+                        <i class="fas fa-fox"></i> Add to MetaMask
+                    </button>
+                    <a href="https://link.trustwallet.com/add_asset?asset=c60_t0x00c65F601b66849112664173a0Ac3597AcBcA3Ab" target="_blank">
+                        <button class="btn-secondary">
+                            <i class="fas fa-wallet"></i> Add to Trust Wallet
+                        </button>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hero-image">
+                <div class="token-card">
+                    <div class="token-header">
+                        <div class="token-logo">₮</div>
+                        <div class="token-info">
+                            <h3>Tether USD</h3>
+                            <p>USDT • 6 Decimals</p>
+                        </div>
+                    </div>
+                    
+                    <div class="token-detail">
+                        <span class="detail-label">Contract Address</span>
+                        <span class="detail-value">0x00c6...A3Ab</span>
+                    </div>
+                    <div class="token-detail">
+                        <span class="detail-label">Network</span>
+                        <span class="detail-value">Ethereum Mainnet</span>
+                    </div>
+                    <div class="token-detail">
+                        <span class="detail-label">Total Supply</span>
+                        <span class="detail-value">100,000,000 USDT</span>
+                    </div>
+                    <div class="token-detail">
+                        <span class="detail-label">Verified</span>
+                        <span class="detail-value" style="color: #26A17B;">✓ Yes</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Features Section -->
+        <section class="features" id="features">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-ban"></i>
+                </div>
+                <h4>Blacklist Feature</h4>
+                <p>Advanced security mechanism allowing contract owner to blacklist suspicious addresses, preventing fraud and ensuring regulatory compliance.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-pause-circle"></i>
+                </div>
+                <h4>Pausable Transfers</h4>
+                <p>Emergency pause functionality to halt all token transfers during critical situations, demonstrating real-world security patterns.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-percent"></i>
+                </div>
+                <h4>Fee Mechanism</h4>
+                <p>Configurable transfer fee system with fee collector address, showcasing advanced tokenomics implementation in smart contracts.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h4>Multi-Sig Capable</h4>
+                <p>Two-step ownership transfer and role-based access control demonstrating secure governance patterns.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-mint"></i>
+                </div>
+                <h4>Mint & Burn</h4>
+                <p>Controlled minting and burning capabilities with proper access controls, demonstrating supply management patterns.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-link"></i>
+                </div>
+                <h4>DEX Integration</h4>
+                <p>Successfully integrated with Uniswap protocol, demonstrating real-world DeFi interoperability.</p>
+            </div>
+        </section>
+        
+        <!-- Contract Info -->
+        <section class="contract-info" id="contract">
+            <h3 style="margin-bottom: 20px;">📋 Verified Contract</h3>
+            <p style="color: #888; margin-bottom: 30px;">Fully verified on Etherscan. Source code matches deployed bytecode.</p>
+            
+            <div class="contract-address">
+                <code>0x00c65F601b66849112664173a0Ac3597AcBcA3Ab</code>
+                <button class="copy-btn" onclick="copyAddress()">
+                    <i class="far fa-copy"></i> Copy
+                </button>
+            </div>
+            
+            <div style="display: flex; gap: 15px; margin-top: 20px; flex-wrap: wrap;">
+                <a href="https://etherscan.io/address/0x00c65F601b66849112664173a0Ac3597AcBcA3Ab" target="_blank">
+                    <button class="btn-secondary" style="padding: 12px 24px;">
+                        <i class="fas fa-search"></i> View on Etherscan
+                    </button>
+                </a>
+                <a href="https://app.uniswap.org/#/swap?outputCurrency=0x00c65F601b66849112664173a0Ac3597AcBcA3Ab" target="_blank">
+                    <button class="btn-secondary" style="padding: 12px 24px;">
+                        <i class="fas fa-chart-line"></i> Trade on Uniswap
+                    </button>
+                </a>
+            </div>
+        </section>
+        
+        <!-- Token Actions -->
+        <section class="actions" id="actions">
+            <h3>Token Actions</h3>
+            <p>Add Tether USD to your wallet with one click. No manual address entry needed.</p>
+            
+            <div class="action-buttons">
+                <button class="action-btn" onclick="addToMetaMask()">
+                    <i class="fas fa-fox"></i> Add to MetaMask
+                </button>
+                
+                <a href="https://link.trustwallet.com/add_asset?asset=c60_t0x00c65F601b66849112664173a0Ac3597AcBcA3Ab" target="_blank">
+                    <button class="action-btn">
+                        <i class="fas fa-wallet"></i> Add to Trust Wallet
+                    </button>
+                </a>
+                
+                <button class="action-btn" onclick="window.open('https://metamask.app.link/send/pay?address=0x74594e2C5D0ac70b65Bc62532a6fb7f12bf336cb&token=0x00c65F601b66849112664173a0Ac3597AcBcA3Ab', '_blank')">
+                    <i class="fas fa-paper-plane"></i> Send to Professor
+                </button>
+            </div>
+            
+            <div id="status"></div>
+        </section>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2026 Tether USD Academic Project • All rights reserved</p>
+            <p style="margin-top: 10px;">
+                Contact: <a href="mailto:tetherusd.project@gmail.com" class="footer-email">tetherusd.project@gmail.com</a>
+            </p>
+            <p style="margin-top: 20px; font-size: 12px;">
+                This is an academic blockchain project for educational purposes. Not for trading.
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Contract address
+        const CONTRACT_ADDRESS = "0x00c65F601b66849112664173a0Ac3597AcBcA3Ab";
+        const PROFESSOR_ADDRESS = "0x74594e2C5D0ac70b65Bc62532a6fb7f12bf336cb";
+        
+        // Copy address function
+        function copyAddress() {
+            navigator.clipboard.writeText(CONTRACT_ADDRESS);
+            const btn = document.querySelector('.copy-btn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+            }, 2000);
+        }
+        
+        // Add to MetaMask function
+        async function addToMetaMask() {
+            const status = document.getElementById('status');
+            
+            if (!window.ethereum) {
+                status.innerHTML = '<div class="status-error"><i class="fas fa-exclamation-triangle"></i> MetaMask not detected. Please install MetaMask.</div>';
+                return;
+            }
+            
+            try {
+                status.innerHTML = '<div class="status-success"><i class="fas fa-spinner fa-spin"></i> Waiting for approval...</div>';
+                
+                const wasAdded = await window.ethereum.request({
+                    method: 'wallet_watchAsset',
+                    params: {
+                        type: 'ERC20',
+                        options: {
+                            address: CONTRACT_ADDRESS,
+                            symbol: 'USDT',
+                            decimals: 6,
+                            image: 'https://raw.githubusercontent.com/YOUR_USERNAME/token-assets/main/logo.png'
+                        }
+                    }
+                });
+                
+                if (wasAdded) {
+                    status.innerHTML = '<div class="status-success"><i class="fas fa-check-circle"></i> ✅ USDT successfully added to MetaMask!</div>';
+                }
+            } catch (error) {
+                status.innerHTML = '<div class="status-error"><i class="fas fa-exclamation-circle"></i> Error: ' + error.message + '</div>';
+            }
+        }
+        
+        // Network check
+        async function checkNetwork() {
+            if (window.ethereum) {
+                const chainId = await window.ethereum.request({ method: 'eth_chainId' });
+                if (chainId !== '0x1') { // 0x1 = Ethereum Mainnet
+                    try {
+                        await window.ethereum.request({
+                            method: 'wallet_switchEthereumChain',
+                            params: [{ chainId: '0x1' }]
+                        });
+                    } catch (switchError) {
+                        console.log('Network switch cancelled');
+                    }
+                }
+            }
+        }
+        
+        // Auto-check network on page load
+        window.addEventListener('load', checkNetwork);
+    </script>
+</body>
+</html>
